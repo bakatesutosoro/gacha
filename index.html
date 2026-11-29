@@ -75,7 +75,7 @@ h3{margin:10px 0 0;width:100%;max-width:480px}
 
 <div id="fx"><canvas id="cv"></canvas><div id="pg"></div><button id="sk">スキップ ⏭</button>
 <div id="cd"><p class="tg" id="tg"></p><div class="bub" id="bb"></div><div class="nm" id="nm"></div><div class="sr" id="sr"></div><div class="tp">タップで次へ ▶</div></div></div>
-<div class="ov" id="rs"><h3>🎊 結果！</h3><div class="grid r" id="rg"></div><button class="g1" id="rc" style="flex:none;width:200px">閉じる</button></div>
+<div class="ov" id="rs"><h3>🎊 結果！</h3><div class="grid r" id="rg"></div><button class="g1" id="rc" style="flex:none;width:200px">閉じる</button><button class="g10" id="ra" style="flex:none;width:200px;margin:12px 0 16px">🔁 もう一度10連<small>💎3,000</small></button></div>
 <div class="ov" id="sp"><h3>🛒 ショップ</h3><div class="warn">⚠️ これは<b>ネタ課金（ゲーム内だけのおもちゃ）</b>です。<br>本物のお金は<b>一切かかりません</b>。カード情報などの入力もありません。</div><p id="sm" style="font-weight:800;color:#e33;margin:4px"></p><div class="pks" id="pk"></div><p style="font-size:12px">これまでのネタ課金額：<b id="sy"></b></p><button class="g1" id="sc" style="flex:none;width:200px">閉じる</button></div>
 <div class="ov" id="cf" style="background:#000a;justify-content:center;z-index:10"><div class="dlg"><div id="cd2"></div><div style="display:flex;gap:10px;margin-top:14px"><button class="g1" id="cn" style="background:#999;box-shadow:0 5px 0 #666">やめる</button><button class="g10" id="cy">買う（ネタ）</button></div></div></div>
 <div class="ov" id="im" style="z-index:10"><h3>📤 この画像を保存してシェア！</h3><p style="font-size:12px;margin:2px">画像を長押しで保存できます</p><img id="imi" alt="シェア画像" style="width:100%;max-width:420px;border-radius:16px;margin:8px 0"><button class="g1" id="ic" style="flex:none;width:200px">閉じる</button></div>
@@ -172,7 +172,7 @@ async function pull(n){if(S.stones<n*300){openShop('石が足りません！');r
 function cfm(h,fn){$('cd2').innerHTML=h;$('cy').textContent='引く';$('cf').style.display='flex';$('cn').onclick=()=>$('cf').style.display='none';$('cy').onclick=()=>{$('cf').style.display='none';fn()}}
 function go(n){if(S.stones<n*300){openShop('石が足りません！');return}if(done(cb))cfm('<div style="font-size:34px">⚠️</div>このガチャは<b>全キャラ入手済み</b>です。<br>それでも引きますか？<div style="background:#fff3b0;border-radius:10px;padding:8px;margin-top:10px;font-size:12px">次のガチャに進むと新しいキャラに会えるよ！</div>',()=>pull(n));else pull(n)}
 $('p1').onclick=()=>go(1);$('p10').onclick=()=>go(10);
-$('rc').onclick=()=>$('rs').style.display='none';
+$('rc').onclick=()=>$('rs').style.display='none';$('ra').onclick=()=>{$('rs').style.display='none';go(10)};
 $('bk').onclick=()=>{$('bt').textContent='📖 図鑑 '+Object.keys(S.owned).length+'/'+TOTAL;
  $('bg').innerHTML=B.map(b=>`<h3 style="margin:14px 0 4px">${b.e} ${b.n}</h3><div class="grid">`+[5,4,3].map(k=>b.L[k].map(c=>S.owned[c.id]?card(Object.assign({},c,{sh:!!(S.shiny&&S.shiny[c.id])}),0).replace('</div></div>','</div></div>').replace(/<\/div>$/,`<span class="cnt">×${S.owned[c.id]}</span></div>`):`<div class="c u"><div class="e">❔</div><div class="st">${'★'.repeat(k)}</div>？？？</div>`).join('')).join('')+'</div>').join('');
  $('bo').style.display='flex'};
@@ -227,6 +227,7 @@ function mgClock(d){const A=$('ma'),x=parseFloat(d.style.left)+30,y=parseFloat(d
  const t=document.createElement('div');t.textContent='⏰ +3秒！';add(t,`position:absolute;left:0;right:0;top:${Math.max(10,y-80)}px;text-align:center;font-size:40px;font-weight:900;color:#1fa855;text-shadow:0 2px 0 #fff,0 0 12px #5fe08a;pointer-events:none;transition:all .9s`,()=>{t.style.transform='translateY(-60px) scale(1.3)';t.style.opacity='0'},950);
  const m=$('mt');m.style.cssText='color:#1fa855;transform:scale(1.5);transition:all .2s';setTimeout(()=>m.style.cssText='transition:all .4s',500);
  if(AC&&bgmOn)[0,4,7,12].forEach((n,i)=>tone(784*2**(n/12),AC.currentTime+i*.07,.3,'sine',.12))}
+function mgClock(d){const t=document.createElement('div');t.className='mgi';t.textContent='+3秒';t.style.cssText=`position:absolute;left:${parseFloat(d.style.left)}px;top:${parseFloat(d.style.top)}px;font-size:20px;font-weight:900;color:#1fa855;text-shadow:0 1px 0 #fff;pointer-events:none;transition:all 1s`;$('ma').appendChild(t);setTimeout(()=>{t.style.transform='translateY(-26px)';t.style.opacity='0'},20);setTimeout(()=>t.remove(),1050);if(AC&&bgmOn)tone(1318,AC.currentTime,.12,'sine',.1)}
 $('mgb').onclick=mgOpen;$('mc').onclick=()=>{mgStop();$('mg').style.display='none'};
 $('sb').onclick=share;
 banner();ui();
