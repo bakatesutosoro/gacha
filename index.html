@@ -72,6 +72,7 @@ h3{margin:10px 0 0;width:100%;max-width:480px}
 <button class="bz" id="mgb" style="margin-bottom:0;background:linear-gradient(#5fe08a,#1fa855);box-shadow:0 5px 0 #0f7a3a">🌠 ミニゲームで石をかせぐ</button>
 <button class="bz" id="sh" style="margin-bottom:0;background:linear-gradient(#ffb24a,#ff6a1a);box-shadow:0 5px 0 #c24a00">🛒 石を買う（ネタ課金・お金はかかりません）</button>
 <button class="bz" id="bk">📖 キャラ図鑑</button>
+<!-- DEBUG-START --><button class="bz" id="dbb" style="margin-top:0;background:#666;box-shadow:0 5px 0 #333;font-size:14px">🛠 デバッグ：データ引き継ぎ</button><!-- DEBUG-END -->
 
 <div id="fx"><canvas id="cv"></canvas><div id="pg"></div><button id="sk">スキップ ⏭</button>
 <div id="cd"><p class="tg" id="tg"></p><div class="bub" id="bb"></div><div class="nm" id="nm"></div><div class="sr" id="sr"></div><div class="tp">タップで次へ ▶</div></div></div>
@@ -81,6 +82,7 @@ h3{margin:10px 0 0;width:100%;max-width:480px}
 <div class="ov" id="im" style="z-index:10"><h3>📤 この画像を保存してシェア！</h3><p style="font-size:12px;margin:2px">画像を長押しで保存できます</p><img id="imi" alt="シェア画像" style="width:100%;max-width:420px;border-radius:16px;margin:8px 0"><button class="g1" id="ic" style="flex:none;width:200px">閉じる</button></div>
 <div id="ts"></div>
 <div class="ov" id="mg" style="padding:0"><div style="width:100%;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 0;box-sizing:border-box;display:flex;justify-content:space-between;font-weight:800;font-size:18px"><span id="mt">⏱ 15</span><span id="ms">💎 0</span></div><div id="ma" style="position:relative;flex:1;width:100%;overflow:hidden"><div id="mf" style="display:none;position:absolute;top:40%;width:100%;text-align:center;font-size:26px;font-weight:900;color:#f33;text-shadow:0 2px 0 #fff;pointer-events:none;z-index:2">💥 ばくはつ！<br>タップできない…</div><div id="mi" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px"></div></div><button class="g1" id="mc" style="flex:none;width:200px;margin:10px 0 18px">閉じる</button></div>
+<!-- DEBUG-START --><div class="ov" id="dbg" style="z-index:9"><h3>🛠 データ引き継ぎ（デバッグ）</h3><div class="warn">これは開発用の機能です。あとで削除します。</div><b>① セーブデータを書き出す</b><textarea id="dx" readonly style="width:100%;max-width:456px;height:90px;font-size:11px"></textarea><div style="display:flex;gap:8px;width:100%;max-width:456px;margin:6px 0"><button class="g1" id="dc" style="font-size:14px;padding:10px">📋 コピー</button><button class="g10" id="df" style="font-size:14px;padding:10px">💾 ファイル保存</button></div><b>② セーブデータを読み込む</b><textarea id="di" placeholder="コードを貼り付け" style="width:100%;max-width:456px;height:90px;font-size:11px"></textarea><div style="display:flex;gap:8px;width:100%;max-width:456px;margin:6px 0"><button class="g1" id="dl" style="font-size:14px;padding:10px">📂 ファイルを選ぶ</button><button class="g10" id="dr" style="font-size:14px;padding:10px">⬆️ 読み込む</button></div><input type="file" id="dfi" accept=".txt,.json,text/plain" style="display:none"><button class="g1" id="dq" style="flex:none;width:200px;margin:10px 0 16px;background:#999;box-shadow:0 5px 0 #666">閉じる</button></div><!-- DEBUG-END -->
 <div class="ov" id="bo"><h3 id="bt"></h3><div id="bg" style="width:100%;max-width:480px;padding-bottom:110px"></div><div style="position:fixed;left:0;right:0;bottom:0;padding:24px 12px calc(env(safe-area-inset-bottom,0px) + 10px);display:flex;gap:10px;justify-content:center;background:linear-gradient(transparent,var(--b2) 40%)"><button class="g10" id="sb" style="flex:1;max-width:200px">📤 シェア</button><button class="g1" id="bc" style="flex:1;max-width:200px">閉じる</button></div></div>
 
 <script>
@@ -170,7 +172,7 @@ async function pull(n){if(S.stones<n*300){openShop('石が足りません！');r
  if(n>1){$('rg').innerHTML=list.slice().reverse().map(c=>card(c,c.nw)).join('');$('rs').style.display='flex'}
  bgm('menu');{const nd=done(cb);banner();ui();if(nd&&!wd0&&cb<B.length-1)toast('🎉 コンプリート！次のガチャが解放されたよ！')}$('p1').disabled=$('p10').disabled=false}
 function cfm(h,fn){$('cd2').innerHTML=h;$('cy').textContent='引く';$('cf').style.display='flex';$('cn').onclick=()=>$('cf').style.display='none';$('cy').onclick=()=>{$('cf').style.display='none';fn()}}
-function go(n){if(S.stones<n*300){openShop('石が足りません！');return}if(done(cb))cfm('<div style="font-size:34px">⚠️</div>このガチャは<b>全キャラ入手済み</b>です。<br>それでも引きますか？<div style="background:#fff3b0;border-radius:10px;padding:8px;margin-top:10px;font-size:12px">次のガチャに進むと新しいキャラに会えるよ！</div>',()=>pull(n));else pull(n)}
+function go(n){if(S.stones<n*300){openShop('石が足りません！');return}if(done(cb)&&!S.noWarn)cfm('<div style="font-size:34px">⚠️</div>このガチャは<b>全キャラ入手済み</b>です。<br>それでも引きますか？<div style="background:#fff3b0;border-radius:10px;padding:8px;margin-top:10px;font-size:12px">次のガチャに進むと新しいキャラに会えるよ！</div><label style="display:block;margin-top:12px;font-size:13px"><input type="checkbox" id="nwc" style="width:18px;height:18px;vertical-align:middle"> 以後表示しない</label>',()=>{if($('nwc')&&$('nwc').checked){S.noWarn=1;save()}pull(n)});else pull(n)}
 $('p1').onclick=()=>go(1);$('p10').onclick=()=>go(10);
 $('rc').onclick=()=>$('rs').style.display='none';$('ra').onclick=()=>{$('rs').style.display='none';go(10)};
 $('bk').onclick=()=>{$('bt').textContent='📖 図鑑 '+Object.keys(S.owned).length+'/'+TOTAL;
@@ -229,6 +231,19 @@ function mgClock(d){const A=$('ma'),x=parseFloat(d.style.left)+30,y=parseFloat(d
  if(AC&&bgmOn)[0,4,7,12].forEach((n,i)=>tone(784*2**(n/12),AC.currentTime+i*.07,.3,'sine',.12))}
 function mgClock(d){const t=document.createElement('div');t.className='mgi';t.textContent='+3秒';t.style.cssText=`position:absolute;left:${parseFloat(d.style.left)}px;top:${parseFloat(d.style.top)}px;font-size:20px;font-weight:900;color:#1fa855;text-shadow:0 1px 0 #fff;pointer-events:none;transition:all 1s`;$('ma').appendChild(t);setTimeout(()=>{t.style.transform='translateY(-26px)';t.style.opacity='0'},20);setTimeout(()=>t.remove(),1050);if(AC&&bgmOn)tone(1318,AC.currentTime,.12,'sine',.1)}
 $('mgb').onclick=mgOpen;$('mc').onclick=()=>{mgStop();$('mg').style.display='none'};
+/* DEBUG-START データ引き継ぎ（後で削除） */
+const DK='GACHA1:';
+function dOut(){return DK+btoa(JSON.stringify(S))}
+function dIn(s){s=(s||'').trim();if(!s.startsWith(DK))throw 0;const o=JSON.parse(atob(s.slice(DK.length)));if(!o||typeof o.owned!='object'||typeof o.stones!='number')throw 0;return o}
+$('dbb').onclick=()=>{$('dx').value=dOut();$('di').value='';$('dbg').style.display='flex'};
+$('dq').onclick=()=>$('dbg').style.display='none';
+$('dc').onclick=async()=>{const v=dOut();$('dx').value=v;try{await navigator.clipboard.writeText(v);toast('コピーしました')}catch(e){$('dx').select();try{document.execCommand('copy');toast('コピーしました')}catch(x){toast('長押しでコピーしてね')}}};
+$('df').onclick=()=>{const a=document.createElement('a');a.href='data:text/plain;charset=utf-8,'+encodeURIComponent(dOut());a.download='gacha-save.txt';document.body.appendChild(a);a.click();a.remove();toast('保存しました（保存できない環境ではコピーを使ってね）')};
+$('dl').onclick=()=>$('dfi').click();
+$('dfi').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('di').value=String(r.result).trim();toast('読み込みました。「読み込む」を押してね')};r.readAsText(f);e.target.value=''};
+$('dr').onclick=()=>{let o;try{o=dIn($('di').value)}catch(e){toast('データが正しくありません');return}
+ cfm('<div style="font-size:34px">⚠️</div>いまのデータを<b>上書き</b>します。<br>よろしいですか？<div style="background:#fff3b0;border-radius:10px;padding:8px;margin-top:10px;font-size:12px">石 '+o.stones.toLocaleString()+' ／ 図鑑 '+Object.keys(o.owned).length+'/'+TOTAL+'</div>',()=>{S=Object.assign({stones:150000,owned:{},pulls:0,spent:0,shiny:{},hi:0},o);save();banner();ui();$('dbg').style.display='none';toast('データを読み込みました！')});$('cy').textContent='上書きする'};
+/* DEBUG-END */
 $('sb').onclick=share;
 banner();ui();
 </script>
